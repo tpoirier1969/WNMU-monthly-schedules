@@ -30,6 +30,7 @@
 
   function start() {
     window.WNMU_MONTHLY_PACKAGE_VERSION = PACKAGE_VERSION;
+    try { localStorage.setItem('wnmuAppRunningVersion:monthly_schedules', JSON.stringify({version:PACKAGE_VERSION, openedAt:new Date().toISOString()})); } catch (_) {}
     window.WNMU_MONTHLY_PACKAGE_LABEL = PACKAGE_LABEL;
     setSingleFlag();
     window.setTimeout(setSingleFlag, 800);
